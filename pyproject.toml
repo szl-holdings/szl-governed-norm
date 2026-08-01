@@ -46,4 +46,6 @@ test = ["pytest", "numpy>=1.21"]
 
 [project.urls]
 Homepage = "https://huggingface.co/SZLHOLDINGS/szl-governed-norm"
-Repository = "https://huggingface.co/SZLHOLDINGS/szl-governed-norm"
+Repository = "https://github.com/szl-holdings/szl-governed-norm"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS/szl-governed-norm"
+Successor = "https://github.com/szl-holdings/szl-lambda-gate"

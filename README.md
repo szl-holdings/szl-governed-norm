@@ -1,6 +1,10 @@
 ---
 tags:
 - kernel
+- software
+- surrogate
+- deprecated
+library_name: kernels
 license: apache-2.0
 ---
 
@@ -16,9 +20,28 @@ license: apache-2.0
 
 > **GitHub mirror** of the Kernel Hub kernel published at **[huggingface.co/SZLHOLDINGS/szl-governed-norm](https://huggingface.co/SZLHOLDINGS/szl-governed-norm)**. The Hugging Face repo is the canonical `get_kernel` source; this repository mirrors the same source of truth.
 
-**The first *governed* kernel on the Hugging Face Kernel Hub.** Correctness-verified RMSNorm & LayerNorm with optional governance receipts that make every call auditable at the kernel layer.
+## Artifact truth card
 
-> Most Kernel Hub kernels compete on raw speed. `szl-governed-norm` opens a different axis: **verifiable provenance**. Same clean `get_kernel` one-liner, plus a SHA3-256 hash-chained audit trail no other kernel ships.
+| Field | Truthful classification |
+|---|---|
+| Lifecycle | **Deprecated compatibility artifact.** The maintained implementation is `szl_lambda_gate.governed_norm`. |
+| Primary artifact | **Executable normalization software** with optional in-process provenance receipts. |
+| Hub joblib artifact | **Surrogate / compatibility artifact**, not evidence of a separately trained production model or normalization capability learned from data. |
+| Evidence | Source comparisons with PyTorch references, tests, `selfcheck()`, and hash-chain verification. Any displayed result is **SAMPLE** until run by the evaluator. |
+| Limits | No speedup, safety, authorship, or deployment-readiness claim. Digest verification establishes internal consistency only. |
+
+**Investor value.** The retained card preserves discoverability and migration
+history while directing current development to one maintained kernel package.
+
+**Developer/evaluator path.** Use
+[`szl-lambda-gate`](https://github.com/szl-holdings/szl-lambda-gate) for new
+integrations. For legacy evaluation, follow its retained immutable loading
+contract, pin the reviewed Hub revision, run `selfcheck()`, and inspect the
+returned fields rather than assuming a pass.
+
+**A governed normalization compatibility kernel for the Hugging Face Kernel Hub.** RMSNorm and LayerNorm reference implementations can emit optional provenance receipts for later inspection.
+
+> This artifact focuses on inspectable provenance rather than raw speed. No ecosystem-wide uniqueness claim is made.
 
 A universal (pure-PyTorch) normalization kernel from [SZL Holdings](https://huggingface.co/SZLHOLDINGS). It gives you a trustworthy reference implementation of RMSNorm and LayerNorm that runs on CPU and CUDA and plays nicely with `torch.compile` — plus an opt-in *governed* mode that emits content-addressed, SHA3-256 hash-chained receipts of each normalization call.
 
@@ -43,7 +66,11 @@ Load the kernel straight from the Hub with [`kernels`](https://huggingface.co/do
 import torch
 from kernels import get_kernel
 
-gn = get_kernel("SZLHOLDINGS/szl-governed-norm")
+gn = get_kernel(
+    "SZLHOLDINGS/szl-governed-norm",
+    revision="<reviewed-hub-commit>",
+    trust_remote_code=True,
+)
 
 x = torch.randn(4, 1024, dtype=torch.float16, device="cuda")
 w = torch.ones(1024, dtype=torch.float16, device="cuda")
@@ -190,7 +217,7 @@ The universal-kernel constraint (stdlib + torch only) is intentional: it keeps t
 SZL Holdings, founded by **Stephen Lutar**, builds governed-AI infrastructure — provenance, observability, and security tooling for AI systems. Its work includes:
 
 - The **[a11oy governed-AI platform](https://a-11-oy.com)** and **killinchu**.
-- **45+ public repositories and datasets** on the [SZL Holdings Hugging Face org](https://huggingface.co/SZLHOLDINGS), spanning governance MCP servers, OTel governance exporters, security gates, and engineering-recipe tooling.
+- Public repositories and datasets on the [SZL Holdings Hugging Face org](https://huggingface.co/SZLHOLDINGS), spanning governance, observability, security, and engineering-recipe tooling.
 - Research published on **[Zenodo](https://zenodo.org/)**.
 
 This kernel applies that same governance doctrine at the level of a single PyTorch operation.
@@ -216,11 +243,11 @@ Apache-2.0 — see [`LICENSE`](./LICENSE). Copyright 2026 SZL Holdings.
 
 ---
 
-## Interactive showcase (roadmap)
+## Presentation and current-state boundary
 
-A companion holographic Space (`governed-norm-holo`) and a live receipt-chain demo
-Space (`receipt-chain-live`) are on the roadmap and **not yet deployed**. When
-available, they will appear here. The kernel itself is fully functional today —
-see [Quickstart](#quickstart) to run it locally.
+- [Retained Hugging Face artifact](https://huggingface.co/SZLHOLDINGS/szl-governed-norm)
+- [Canonical successor source](https://github.com/szl-holdings/szl-lambda-gate)
+- [SZL organization inventory](https://huggingface.co/SZLHOLDINGS)
 
-The broader SZL governed-AI platform: [huggingface.co/SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS).
+These links preserve navigation; they do not assert Space availability, runtime
+readiness, or current checks. Evaluate an exact revision before relying on it.

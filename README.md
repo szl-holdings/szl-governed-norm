@@ -18,7 +18,11 @@ license: apache-2.0
 >
 > Nothing was deleted; this repo is kept intact and reversible. **Archiving is a later founder step.** See [`DEPRECATED.md`](./DEPRECATED.md) for the migration guide. Λ remains **Conjecture 1 (advisory, uniqueness OPEN)** — never upgraded to proven.
 
-> **GitHub mirror** of the Kernel Hub kernel published at **[huggingface.co/SZLHOLDINGS/szl-governed-norm](https://huggingface.co/SZLHOLDINGS/szl-governed-norm)**. The Hugging Face repo is the canonical `get_kernel` source; this repository mirrors the same source of truth.
+> **Public artifact surfaces.** The legacy model/card repository remains visible at
+> **[huggingface.co/SZLHOLDINGS/szl-governed-norm](https://huggingface.co/SZLHOLDINGS/szl-governed-norm)**.
+> `kernels.get_kernel` resolves the separate first-class Hugging Face
+> `repoType=kernel` namespace. Runtime revisions must therefore be validated with
+> the `kernels` client or the Kernel API, not against model-repository commits.
 
 ## Artifact truth card
 
@@ -80,6 +84,10 @@ w = torch.ones(1024, dtype=torch.float16, device="cpu")
 y = gn.rms_norm(x, weight=w, eps=1e-6)
 z = gn.layer_norm(x, weight=w, eps=1e-5)
 ```
+
+The immutable revision above is the first-class Kernel repository's `v1` ref.
+It is intentionally a different commit namespace from the legacy model/card
+repository linked above.
 
 ### Governed mode + receipts
 
